@@ -1,0 +1,181 @@
+html, body {
+    height: 100%;
+    margin: 0;
+    
+}
+
+html {
+    background: linear-gradient(135deg, #0033cc 0%, #66a3ff 100%);
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+}
+
+
+body {
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    color: #f5f8ff;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    padding: 2rem;
+    align-items: start;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+
+h1 {
+    position: absolute;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    margin: 0;
+}
+
+
+#main-wrapper {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    align-items: center;
+    justify-items: center;
+    width: 100%;
+}
+
+
+
+a:hover, a:focus {
+    color: #ffffff;
+    text-decoration: underline;
+}
+
+button, input, select, textarea {
+    font-family: inherit;
+    color: inherit;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.12);
+    padding: 0.5rem 0.75rem;
+    border-radius: 6px;
+    transition: background 150ms ease, transform 80ms ease;
+}
+
+button:hover {
+    background: rgba(255,255,255,0.12);
+    transform: translateY(-1px);
+}
+
+.container {
+    max-width: 1100px;
+    margin: 2rem auto;
+    padding: 1rem;
+}
+
+.card {
+    background: rgba(255,255,255,0.04);
+    border-radius: 10px;
+    padding: 1rem;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.35);
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    color: #e6f0ff;
+    margin: 0.5rem 0;
+}
+h3{
+    margin-left: 60px;
+}
+
+:focus {
+    outline: 3px solid rgba(102,163,255,0.45);
+    outline-offset: 2px;
+}
+
+code, pre {
+    background: rgba(0,0,0,0.18);
+    color: #fff;
+    padding: 0.15rem 0.35rem;
+    border-radius: 4px;
+}
+
+
+#main-add-event-container {
+    max-width: 600px;
+    width: 300px;
+    margin: 0;
+    text-align: left;
+    border: 2px solid rgba(255,255,255,0.2);
+    padding: 1.5rem;
+    border-radius: 10px;
+    height: 420px;
+    box-sizing: border-box;
+    overflow-y: auto;
+}
+
+#main-my-events-container {
+    max-width: 600px;
+    width: 550px;
+    margin: 0;
+    text-align: center;
+    justify-content: center;
+    border: 2px solid rgba(255,255,255,0.2);
+    padding: 1.5rem;
+    border-radius: 10px;
+    height: 420px;
+    box-sizing: border-box;
+    overflow-y: auto;
+}
+
+#all-events-container {
+    max-width: 100%;
+    width: 100%;
+    margin: 0;
+    text-align: left;
+    border-radius: 8px;
+    background: rgba(255,255,255,0.02);
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+    align-items: start;
+}
+
+.event-card {
+    border: 1px solid rgba(255,255,255,0.12);
+    padding: 0.65rem;
+    margin: 0;
+    text-align: left;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+    background: rgba(255,255,255,0.01);
+}
+
+.event-card .delete-btn {
+    float: right;
+    background: transparent;
+    border: none;
+    color: rgba(245,248,255,0.9);
+    font-weight: 700;
+    cursor: pointer;
+}
+
+
+body {
+    min-height: 100vh;
+    margin: 0;
+    display: flex;
+    justify-content: center;   
+    align-items: center;       
+    gap: 30px;                 
+}
+
+
+
+

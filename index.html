@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Event Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>Smart Event Dashboard</h1>
+    <div id="main-add-event-container">
+        <h3>Add New Event</h3>
+        <form action="">
+            <label for="eventTitle">Event Title</label><br>
+            <input type="text" id="eventTitle" required><br>
+            <label for="eventDate">Event Date</label><br>
+            <input type="date" id="eventDate"><br>
+            <label for="">Category</label><br>
+            <select name="" id="eventCategory"><br>
+                <option value="Conference">Conference</option>
+                <option value="Webinar">Webinar</option>
+                <option value="Workshop">Workshop</option>
+                <option value="Meetup">Meetup</option>
+                <option value="Social">Social</option>
+            </select><br>
+            <label for="eventDescription">Description</label><br>
+            <textarea name="" id="eventDescription"></textarea><br>
+
+            <button type="submit">Add Event</button>
+        </form>
+    </div>
+    </div>
+    <div id="main-my-events-container">
+        <h3>My Events</h3>
+        <div id="buttonBox">
+            <button id="clear-events-btn">Clear All Events</button>
+            <button id="add-events-btn">Add Sample Events</button>
+        </div>
+        <div id="all-events-container">
+            <h4>NO Events Yet </h4>
+        </div>
+    </div>
+    </div>
+
+    <script>
+        let form = document.querySelector('form')
+        let eventTitle = document.querySelector('#eventTitle')
+        let eventDate = document.querySelector('#eventDate')
+        let eventCategory = document.querySelector('#eventCategory')
+        let eventDescription = document.querySelector('#eventDescription')
+        let allEventsContainer = document.querySelector('#all-events-container')
+        let clearEventBtn = document.querySelector('#clear-events-btn')
+
+
+        function addEventFunction(event){
+            event.preventDefault()
+            let card = document.createElement('div')
+            card.classList.add('event-card')
+
+            card.innerHTML = `<button class="delete-btn">X</button>
+                                <h4>${eventTitle.value}</h4>
+                                <span>${eventDate.value}</span><br>
+                                <span>${eventCategory.value}</span>
+                                <p>${eventDescription.value}</p>`
+
+            if (allEventsContainer.children.length === 1 && allEventsContainer.firstElementChild.tagName === 'H4') {
+                allEventsContainer.innerHTML = '';
+            }
+
+            allEventsContainer.append(card);
+
+            let deleteBtn = card.querySelector('.delete-btn')
+            deleteBtn.addEventListener('click', function(){
+                card.remove()
+            })
+
+           form.reset();                                    
+        }
+        function clearEventsFunction(){
+            allEventsContainer.innerHTML = `<h4>No Events Yet</h4>`
+        }
+
+        form.addEventListener('submit',addEventFunction)
+        clearEventBtn.addEventListener('click',clearEventsFunction)
+
+        let addEventsBtn = document.querySelector('#add-events-btn')
+
+        const sampleEvents = [
+            {title: 'Marketing Meetup', date: '2026-03-12', category: 'Meetup', description: 'Local marketers networking.'},
+            {title: 'Web Security Webinar', date: '2026-02-25', category: 'Webinar', description: 'Basics of web security.'},
+            {title: 'UI/UX Workshop', date: '2026-04-05', category: 'Workshop', description: 'Hands-on design exercises.'},
+            {title: 'Annual Conference', date: '2026-06-20', category: 'Conference', description: 'Industry leaders speak.'}
+        ];
+
+        function addSampleEvents(){
+            if (allEventsContainer.children.length === 1 && allEventsContainer.firstElementChild.tagName === 'H4') {
+                allEventsContainer.innerHTML = '';
+            }
+
+            sampleEvents.forEach(ev => {
+                let card = document.createElement('div')
+                card.classList.add('event-card')
+                card.innerHTML = `<button class="delete-btn">X</button>
+                                    <h4>${ev.title}</h4>
+                                    <span>${ev.date}</span><br>
+                                    <span>${ev.category}</span>
+                                    <p>${ev.description}</p>`
+
+                allEventsContainer.append(card);
+
+                let deleteBtn = card.querySelector('.delete-btn')
+                deleteBtn.addEventListener('click', function(){
+                    card.remove()
+                })
+            })
+        }
+
+        addEventsBtn.addEventListener('click', addSampleEvents)
+
+    </script>
+</body>
+</html>
